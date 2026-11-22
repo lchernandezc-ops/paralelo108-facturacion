@@ -32,7 +32,8 @@ os.environ["DB_NAME"] = TEST_DB  # la app usará la base de pruebas
 import mysql.connector  # noqa: E402
 import app as aplicacion  # noqa: E402
 
-SCRIPTS = [RAIZ / "db" / "paralelo108_energia.sql", RAIZ / "db" / "sprint1_migracion.sql"]
+SCRIPTS = [RAIZ / "db" / "paralelo108_energia.sql", RAIZ / "db" / "sprint1_migracion.sql",
+           RAIZ / "db" / "sprint2_migracion.sql"]
 
 # ---- Datos de prueba del período junio 2025 (id_periodo = 6) ----
 JUNIO = 6
@@ -125,6 +126,10 @@ class BaseSprint(unittest.TestCase):
         recrear_base()
         aplicacion.app.config["TESTING"] = True
         self.c = aplicacion.app.test_client()
+        # Desde el Sprint 2 todas las rutas exigen sesión (HU-05): estas pruebas
+        # trabajan como el administrador de prueba (id_usuario = 1).
+        with self.c.session_transaction() as s:
+            s["id_usuario"], s["nombre"], s["rol"] = 1, "Admin prueba", "ADMINISTRADOR"
 
     def texto(self, resp):
         return resp.get_data(as_text=True)

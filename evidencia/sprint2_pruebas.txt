@@ -1,0 +1,41 @@
+test_c1_solo_periodos_abiertos (tests.test_sprint1.TestHU01Lecturas.test_c1_solo_periodos_abiertos) ... ok
+test_c2_final_menor_que_inicial_no_se_guarda (tests.test_sprint1.TestHU01Lecturas.test_c2_final_menor_que_inicial_no_se_guarda) ... ok
+test_c2_trigger_de_la_bd_tambien_protege (tests.test_sprint1.TestHU01Lecturas.test_c2_trigger_de_la_bd_tambien_protege) ... ok
+test_c3_no_permite_lectura_duplicada (tests.test_sprint1.TestHU01Lecturas.test_c3_no_permite_lectura_duplicada) ... ok
+test_c4_consumo_calculado_y_listado (tests.test_sprint1.TestHU01Lecturas.test_c4_consumo_calculado_y_listado) ... ok
+test_c1_rechaza_valores_cero_negativos_o_texto (tests.test_sprint1.TestHU02Generacion.test_c1_rechaza_valores_cero_negativos_o_texto) ... ok
+test_c1_registro_valido_y_c3_muestra_valor_total (tests.test_sprint1.TestHU02Generacion.test_c1_registro_valido_y_c3_muestra_valor_total) ... ok
+test_c2_un_solo_registro_por_periodo (tests.test_sprint1.TestHU02Generacion.test_c2_un_solo_registro_por_periodo) ... ok
+test_c4_no_permite_periodo_liquidado (tests.test_sprint1.TestHU02Generacion.test_c4_no_permite_periodo_liquidado) ... ok
+test_c1_sin_generacion_indica_lo_que_falta (tests.test_sprint1.TestHU03Liquidacion.test_c1_sin_generacion_indica_lo_que_falta) ... ok
+test_c1_sin_lecturas_completas_indica_unidades (tests.test_sprint1.TestHU03Liquidacion.test_c1_sin_lecturas_completas_indica_unidades) ... ok
+test_c2_c3_formulas_de_descuento_y_factura (tests.test_sprint1.TestHU03Liquidacion.test_c2_c3_formulas_de_descuento_y_factura) ... ok
+test_c4_liquidar_dos_veces_no_duplica (tests.test_sprint1.TestHU03Liquidacion.test_c4_liquidar_dos_veces_no_duplica) ... ok
+test_c5_periodo_1_coincide_con_valores_validados (tests.test_sprint1.TestHU03Liquidacion.test_c5_periodo_1_coincide_con_valores_validados) ... ok
+test_descuento_mayor_que_bruto_se_limita (tests.test_sprint1.TestHU03Liquidacion.test_descuento_mayor_que_bruto_se_limita) ... ok
+test_pantalla_liquidacion_muestra_estado_de_cada_periodo (tests.test_sprint1.TestHU03Liquidacion.test_pantalla_liquidacion_muestra_estado_de_cada_periodo) ... ok
+test_t13_si_falla_no_queda_nada_a_medias (tests.test_sprint1.TestHU03Liquidacion.test_t13_si_falla_no_queda_nada_a_medias) ... ok
+test_t15_resumen_no_falla_si_una_unidad_no_tiene_factura (tests.test_sprint1.TestHU03Liquidacion.test_t15_resumen_no_falla_si_una_unidad_no_tiene_factura) ... ok
+test_flujo_completo_junio_2025 (tests.test_sprint1.TestT17Integrada.test_flujo_completo_junio_2025) ... ok
+test_c1_ingreso_valido_con_bcrypt (tests.test_sprint2.TestHU05InicioSesion.test_c1_ingreso_valido_con_bcrypt) ... ok
+test_c2_datos_incorrectos_mismo_mensaje (tests.test_sprint2.TestHU05InicioSesion.test_c2_datos_incorrectos_mismo_mensaje) ... ok
+test_c3_usuario_inactivo_no_ingresa (tests.test_sprint2.TestHU05InicioSesion.test_c3_usuario_inactivo_no_ingresa) ... ok
+test_c4_sin_sesion_redirige_al_ingreso (tests.test_sprint2.TestHU05InicioSesion.test_c4_sin_sesion_redirige_al_ingreso) ... ok
+test_c5_administrador_tiene_acceso_completo (tests.test_sprint2.TestHU05InicioSesion.test_c5_administrador_tiene_acceso_completo) ... ok
+test_c5_auditor_solo_consulta (tests.test_sprint2.TestHU05InicioSesion.test_c5_auditor_solo_consulta) ... ok
+test_c5_operador_registra_pero_no_liquida_ni_crea_unidades (tests.test_sprint2.TestHU05InicioSesion.test_c5_operador_registra_pero_no_liquida_ni_crea_unidades) ... ok
+test_c6_registros_quedan_con_el_usuario_de_la_sesion (tests.test_sprint2.TestHU05InicioSesion.test_c6_registros_quedan_con_el_usuario_de_la_sesion) ... ok
+test_c7_cerrar_sesion (tests.test_sprint2.TestHU05InicioSesion.test_c7_cerrar_sesion) ... ok
+test_c7_sesion_expira_por_inactividad (tests.test_sprint2.TestHU05InicioSesion.test_c7_sesion_expira_por_inactividad) ... ok
+test_no_redirige_a_sitios_externos (tests.test_sprint2.TestHU05InicioSesion.test_no_redirige_a_sitios_externos) ... ok
+test_c1_c2_no_permite_codigo_correo_ni_serie_duplicados (tests.test_sprint2.TestHU06RegistroUnidades.test_c1_c2_no_permite_codigo_correo_ni_serie_duplicados) ... ok
+test_c1_c2_registra_unidad_y_medidor (tests.test_sprint2.TestHU06RegistroUnidades.test_c1_c2_registra_unidad_y_medidor) ... ok
+test_c3_coeficiente_fuera_de_rango (tests.test_sprint2.TestHU06RegistroUnidades.test_c3_coeficiente_fuera_de_rango) ... ok
+test_c3_suma_de_coeficientes_no_supera_100 (tests.test_sprint2.TestHU06RegistroUnidades.test_c3_suma_de_coeficientes_no_supera_100) ... ok
+test_c4_aparece_en_listado_y_participa_en_la_liquidacion (tests.test_sprint2.TestHU06RegistroUnidades.test_c4_aparece_en_listado_y_participa_en_la_liquidacion) ... ok
+test_c5_solo_el_administrador_registra (tests.test_sprint2.TestHU06RegistroUnidades.test_c5_solo_el_administrador_registra) ... ok
+test_tres_roles_y_unidad_nueva_en_liquidacion (tests.test_sprint2.TestT10Integrada.test_tres_roles_y_unidad_nueva_en_liquidacion)
+Admin crea la unidad; operador registra datos; auditor consulta; admin liquida. ... ok
+----------------------------------------------------------------------
+Ran 37 tests in 22.549s
+OK
