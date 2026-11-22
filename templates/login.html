@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+
+  <div class="login-caja">
+    <h2>Iniciar sesión</h2>
+    <form method="post" class="form-login">
+      <label>Correo
+        <input type="email" name="correo" value="{{ correo }}" autocomplete="username" required autofocus>
+      </label>
+      <label>Contraseña
+        <input type="password" name="contrasenia" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn-principal">Ingresar</button>
+    </form>
+    <p class="nota">Por seguridad, la sesión se cierra tras 30 minutos sin actividad.</p>
+  </div>
+
+{% endblock %}

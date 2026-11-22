@@ -8,13 +8,23 @@
 <body>
   <header class="topbar">
     <h1>⚡ Centro Empresarial Paralelo 108</h1>
+    {% if usuario %}
     <nav>
       <a href="{{ url_for('index') }}">Facturación</a>
       <a href="{{ url_for('unidades') }}">Unidades Privadas</a>
+      {% if puede_registrar %}
       <a href="{{ url_for('lecturas') }}">Lecturas</a>
       <a href="{{ url_for('generacion') }}">Generación solar</a>
+      {% endif %}
       <a href="{{ url_for('liquidacion') }}">Liquidación</a>
     </nav>
+    <div class="sesion">
+      <span>{{ usuario.nombre }} · <strong>{{ usuario.rol }}</strong></span>
+      <form method="post" action="{{ url_for('logout') }}">
+        <button type="submit" class="btn-salir">Cerrar sesión</button>
+      </form>
+    </div>
+    {% endif %}
   </header>
 
   <main>

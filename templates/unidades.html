@@ -3,6 +3,9 @@
 {% block content %}
 
   <h2>Unidades Privadas Registradas</h2>
+  {% if es_admin %}
+    <p><a class="btn-principal" href="{{ url_for('unidad_nueva') }}">+ Registrar unidad</a></p>
+  {% endif %}
 
   {% if error %}
     <div class="flash error">{{ error }}</div>
@@ -15,6 +18,7 @@
         <th>Propietario</th>
         <th>Piso</th>
         <th>Coeficiente de Participación (%)</th>
+        <th>Medidor</th>
         <th>Activa</th>
       </tr>
     </thead>
@@ -25,10 +29,11 @@
         <td>{{ u.nombre_propietario }}</td>
         <td>{{ u.piso }}</td>
         <td>{{ u.coeficiente_participacion }}</td>
+        <td>{{ u.medidores or "—" }}</td>
         <td>{{ "Sí" if u.activa else "No" }}</td>
       </tr>
       {% else %}
-      <tr><td colspan="5">No hay unidades registradas.</td></tr>
+      <tr><td colspan="6">No hay unidades registradas.</td></tr>
       {% endfor %}
     </tbody>
   </table>

@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block title %}Registrar unidad privada{% endblock %}
+{% block content %}
+
+  <h2>Registrar unidad privada</h2>
+  {% if disponible is not none %}
+    <p class="nota">Coeficiente disponible para nuevas unidades: <strong>{{ '%.4f'|format(disponible) }} %</strong>
+      (la suma de las unidades activas no puede superar el 100 %).</p>
+  {% endif %}
+
+  <form method="post" class="form-registro">
+    <h3 class="form-subtitulo">Unidad</h3>
+    <label>Código
+      <input type="text" name="codigo_unidad" value="{{ form.get('codigo_unidad', '') }}" placeholder="P108-501" required>
+    </label>
+    <label>Propietario
+      <input type="text" name="nombre_propietario" value="{{ form.get('nombre_propietario', '') }}" required>
+    </label>
+    <label>Correo
+      <input type="email" name="correo_electronico" value="{{ form.get('correo_electronico', '') }}" required>
+    </label>
+    <label>Teléfono (opcional)
+      <input type="text" name="telefono" value="{{ form.get('telefono', '') }}">
+    </label>
+    <label>Piso
+      <input type="number" name="piso" value="{{ form.get('piso', '') }}" required>
+    </label>
+    <label>Coeficiente (%)
+      <input type="text" inputmode="decimal" name="coeficiente" value="{{ form.get('coeficiente', '') }}" placeholder="7.5" required>
+    </label>
+
+    <h3 class="form-subtitulo">Medidor</h3>
+    <label>Número de serie
+      <input type="text" name="numero_serie" value="{{ form.get('numero_serie', '') }}" placeholder="MED-ABB-01200" required>
+    </label>
+    <label>Marca (opcional)
+      <input type="text" name="marca" value="{{ form.get('marca', '') }}">
+    </label>
+    <label>Tipo
+      <select name="tipo_medidor">
+        {% for t in ['MANUAL', 'INTELIGENTE'] %}
+          <option value="{{ t }}" {% if form.get('tipo_medidor', 'MANUAL') == t %}selected{% endif %}>{{ t|capitalize }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Fecha de instalación
+      <input type="date" name="fecha_instalacion" value="{{ form.get('fecha_instalacion', hoy) }}" required>
+    </label>
+    <button type="submit">Guardar unidad y medidor</button>
+  </form>
+  <p class="nota">La unidad y su medidor se guardan juntos: si algo falla, no se guarda ninguno.</p>
+
+{% endblock %}
