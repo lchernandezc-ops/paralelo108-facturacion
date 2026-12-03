@@ -37,6 +37,24 @@ cada unidad privada y emite su factura interna.
 | OPERADOR | mruiz@paralelo108.co | Oper108* |
 | AUDITOR | storres@paralelo108.co | Audi108* |
 
+## Entorno de ejecución probado
+
+| Componente | Versión |
+|---|---|
+| Python | 3.14.4 |
+| MariaDB (XAMPP) | 10.4.32 |
+| Dependencias de Python | Versiones exactas en `requirements.txt` |
+
+## Versiones publicadas
+
+Las versiones se marcan con etiquetas de Git (formato MAJOR.MINOR.PATCH).
+
+| Etiqueta | Contenido |
+|---|---|
+| v0.1.0 | Sprint 1: HU-01, HU-02 y HU-03 |
+| v1.0.0 | Sprint 2: HU-05 y HU-06; queda completo el producto mínimo viable |
+| v1.0.1 | Corrección: se retiran archivos compilados del repositorio y se documenta el entorno |
+
 ## 1. Base de datos (phpMyAdmin)
 
 1. Encienda **MySQL** en XAMPP.
