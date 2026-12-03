@@ -55,6 +55,11 @@ Las versiones se marcan con etiquetas de Git (formato MAJOR.MINOR.PATCH).
 | v1.0.0 | Sprint 2: HU-05 y HU-06; queda completo el producto mínimo viable |
 | v1.0.1 | Corrección: se retiran archivos compilados del repositorio y se documenta el entorno |
 
+## Flujo de entrega y despliegue (propuesta)
+
+El diseño del pipeline, los ambientes y la aprobación de versiones está en
+[`docs/pipeline.md`](docs/pipeline.md).
+
 ## 1. Base de datos (phpMyAdmin)
 
 1. Encienda **MySQL** en XAMPP.

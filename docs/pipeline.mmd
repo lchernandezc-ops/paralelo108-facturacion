@@ -1,0 +1,71 @@
+---
+title: Flujo de entrega y despliegue · Paralelo 108
+config:
+  theme: default
+  markdownAutoWrap: false
+  themeVariables:
+    fontFamily: Arial
+    fontSize: 16px
+  flowchart:
+    htmlLabels: true
+    curve: basis
+    wrappingWidth: 700
+    nodeSpacing: 30
+    rankSpacing: 28
+    padding: 10
+    subGraphTitleMargin:
+      top: 6
+      bottom: 14
+---
+flowchart TD
+    subgraph DEV["AMBIENTE#160;DE#160;DESARROLLO"]
+        A["1 · Publicación del cambio<br/><i>equipo local con XAMPP y datos ficticios</i><br/><b>Desarrollador</b><br/>commit en la rama feature/HU-xx<br/>y pull request hacia main"]
+    end
+
+    REPO[("Repositorio GitHub<br/>paralelo108-facturacion")]
+
+    subgraph CI["PIPELINE#160;AUTOMÁTICO#160;(GitHub#160;Actions)"]
+        B["2 · Obtención del código<br/>toma el commit exacto del pull request"]
+        C["3 · Construcción<br/>Python 3.14 y pip install -r requirements.txt<br/>revisa las variables contra .env.example"]
+        D["4 · Validación<br/>37 pruebas sobre una base temporal<br/>búsqueda de contraseñas o secretos en el código"]
+        R1{"¿Todo OK?"}
+        E["Revisión del código<br/><b>Revisor de calidad</b><br/>lee el pull request y lo aprueba"]
+        R2{"¿Aprobada?"}
+        F["5 · Empaquetado<br/>unión a main · etiqueta vX.Y.Z-rc.N<br/>paquete .zip con el hash del commit"]
+    end
+
+    subgraph QA["AMBIENTE#160;DE#160;PRUEBAS"]
+        G["6 · Entrega<br/><i>servidor de pruebas, base propia y datos ficticios</i><br/><b>Operador</b> instala el paquete candidato<br/><b>Revisor de calidad</b> ejecuta los casos de prueba<br/>y guarda evidencias con fecha, hora y versión"]
+        R3{"¿Cumple<br/>criterios?"}
+        H{{"APROBACIÓN HUMANA<br/><b>Responsable de la entrega</b><br/>¿autoriza el paso a producción?"}}
+    end
+
+    subgraph PROD["AMBIENTE#160;DE#160;PRODUCCIÓN"]
+        I["7 · Despliegue<br/><i>servidor de la administración, datos reales y credenciales protegidas</i><br/><b>Operador</b> instala el MISMO paquete probado<br/>con el .env de producción · etiqueta final vX.Y.Z"]
+        R4{"¿Prueba<br/>rápida OK?"}
+        J["Versión publicada<br/>aviso al equipo en Trello"]
+        K["Recuperación<br/><b>Responsable de la entrega</b> decide<br/><b>Operador</b> reinstala la última etiqueta estable<br/>incidente registrado en Trello"]
+    end
+
+    X["Corrección · regresa al paso 1<br/>el <b>Desarrollador</b> recibe el reporte<br/>la versión rechazada no avanza"]
+
+    A --> REPO --> B --> C --> D --> R1
+    R1 -- Sí --> E --> R2
+    R1 -- No --> X
+    R2 -- Sí --> F --> G --> R3
+    R2 -- No --> X
+    R3 -- Sí --> H
+    R3 -- No --> X
+    H -- Sí --> I --> R4
+    H -- No --> X
+    R4 -- Sí --> J
+    R4 -- No --> K --> X
+
+    classDef decision fill:#FFF4CE,stroke:#B58A00,color:#1F1F1F
+    classDef aprobacion fill:#DFF3E3,stroke:#2E7D32,color:#1F1F1F,stroke-width:2px
+    classDef falla fill:#FDE2E1,stroke:#C62828,color:#1F1F1F
+    classDef ok fill:#E3ECF8,stroke:#1F3A5F,color:#1F1F1F
+    class R1,R2,R3,R4 decision
+    class H aprobacion
+    class X,K falla
+    class J ok
